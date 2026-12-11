@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Github, Cpu, ShieldCheck, Radar, Smartphone, Lock, Eye, Database, Sparkles, Rocket, Layers } from "lucide-react";
+import { ArrowUpRight, Github, Cpu, ShieldCheck, Radar, Smartphone, Lock, Eye, Layers } from "lucide-react";
 import { PROJECTS_METADATA, ProjectCategory, ProjectType } from "@/constants/ProjectsMetadata";
 
 const CATEGORIES: { id: ProjectCategory; label: string }[] = [
@@ -11,37 +11,6 @@ const CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: "systems", label: "Mobile & Systems" },
   { id: "community", label: "Community" },
 ];
-
-const PIPELINE_STEPS = [
-  {
-    id: "ingest",
-    label: "01 · Ingest",
-    desc: "Streams, GPS & WAL",
-    icon: Database,
-    projects: ["aerostride", "captiveau-ai-match-analysis", "jimamet-nutrition"],
-  },
-  {
-    id: "detect",
-    label: "02 · Detect",
-    desc: "YOLO & Deep Classifiers",
-    icon: Eye,
-    projects: ["jimamet-nutrition", "synthetic-fraud-detection", "captiveau-ai-match-analysis", "driver-drowsiness-detection"],
-  },
-  {
-    id: "retrieve",
-    label: "03 · Retrieve",
-    desc: "Hybrid RAG & Synthesis",
-    icon: Sparkles,
-    projects: ["jimamet-nutrition", "synthetic-fraud-detection"],
-  },
-  {
-    id: "ship",
-    label: "04 · Ship",
-    desc: "ASGI, Spring Boot & Expo",
-    icon: Rocket,
-    projects: ["jimamet-nutrition", "nongki", "aerostride"],
-  },
-] as const;
 
 const FLAGSHIP_META: Record<
   string,
@@ -86,7 +55,6 @@ const FLAGSHIP_META: Record<
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("all");
-  const [activePipeline, setActivePipeline] = useState<string | null>(null);
   const [showArchive, setShowArchive] = useState<boolean>(false);
 
   const flagshipPrimary = PROJECTS_METADATA.find((p) => p.id === "jimamet-nutrition")!;
@@ -96,24 +64,14 @@ export default function Projects() {
 
   const filteredProjects = PROJECTS_METADATA.filter((p) => selectedCategory === "all" || p.category === selectedCategory);
 
-  const activePipelineProjects = activePipeline ? PIPELINE_STEPS.find((s) => s.id === activePipeline)?.projects ?? [] : null;
-
-  const isHighlightedByPipeline = (id: string) => (activePipelineProjects ? activePipelineProjects.includes(id as never) : false);
-
-  const isDimmedByPipeline = (id: string) => Boolean(activePipelineProjects && !activePipelineProjects.includes(id as never));
-
   const renderObsidianTile = (project: ProjectType, large = false) => {
     const meta = FLAGSHIP_META[project.id];
     const Icon = meta?.icon ?? Cpu;
-    const highlighted = isHighlightedByPipeline(project.id);
-    const dimmed = isDimmedByPipeline(project.id);
 
     return (
       <article
         key={project.id}
-        className={`bento-card bento-card-hover flex flex-col justify-between p-6 transition-all duration-300 ${large ? "min-h-[250px] sm:p-7" : "min-h-[230px]"} ${
-          highlighted ? "ring-2 ring-[var(--accent-amber)] ring-offset-2 ring-offset-[var(--bg-canvas)]" : ""
-        } ${dimmed ? "opacity-35" : "opacity-100"}`}
+        className={`bento-card bento-card-hover flex flex-col justify-between p-6 transition-all duration-300 ${large ? "min-h-[250px] sm:p-7" : "min-h-[230px]"}`}
       >
         <div>
           <div className="flex items-start justify-between gap-3">
@@ -210,7 +168,6 @@ export default function Projects() {
                 aria-selected={selected}
                 onClick={() => {
                   setSelectedCategory(cat.id);
-                  setActivePipeline(null);
                 }}
                 className={`h-10 shrink-0 cursor-pointer rounded-full px-4 text-[13.5px] font-medium transition-all duration-300 ${
                   selected ? "bg-[var(--accent-amber)] font-semibold text-[var(--accent-amber-ink)] shadow-sm" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -223,15 +180,11 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* ALL VIEW: Weighted Flagship Bento Mosaic + Pipeline Band + Expandable Archive */}
+      {/* ALL VIEW: Weighted Flagship Bento Mosaic + Expandable Archive */}
       {selectedCategory === "all" ? (
         <div className="space-y-4">
           {/* Row 1: Flagship Electric Amber Hero Tile (Jimamet) with inline Architecture Route Map */}
-          <article
-            className={`bento-card bento-card-hero bento-amber p-6 transition-all duration-300 sm:p-9 ${
-              isHighlightedByPipeline(flagshipPrimary.id) ? "ring-2 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--bg-canvas)]" : ""
-            } ${isDimmedByPipeline(flagshipPrimary.id) ? "opacity-35" : "opacity-100"}`}
-          >
+          <article className="bento-card bento-card-hero bento-amber p-6 transition-all duration-300 sm:p-9">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#171104]/12 text-[#171104]">
@@ -324,45 +277,6 @@ export default function Projects() {
 
           {/* Row 3: Three Systems & Edge Tiles */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{flagshipRow3.map((p) => renderObsidianTile(p, false))}</div>
-
-          {/* Interactive Workflow Band (mirrors Wenyu's .flow.band) */}
-          <div className="bento-card bento-glass mt-6 p-6 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-[21px] font-semibold text-[var(--text-primary)]">How models go from notebook to production</h3>
-              <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                {activePipeline ? "Showing matching flagship projects · click again to reset" : "Click a stage to highlight matching projects"}
-              </span>
-            </div>
-
-            <ol className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {PIPELINE_STEPS.map((step) => {
-                const Icon = step.icon;
-                const active = activePipeline === step.id;
-                return (
-                  <li key={step.id}>
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setActivePipeline((prev) => (prev === step.id ? null : step.id))}
-                      className={`grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)] items-center gap-x-3.5 rounded-2xl border p-3 text-left transition-all duration-300 ${
-                        active
-                          ? "-translate-y-1 border-transparent bg-[var(--accent-amber)] text-[var(--accent-amber-ink)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-surface-2)]/70 text-[var(--text-primary)] hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
-                      }`}
-                    >
-                      <span className={`grid h-11 w-11 place-items-center rounded-xl ${active ? "bg-[#171104]/12 text-[#171104]" : "bg-[var(--bg-surface)] text-[var(--accent-amber)]"}`}>
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <b className="font-display block text-[15.5px] font-semibold">{step.label}</b>
-                        <code className={`block truncate font-mono text-[11.5px] ${active ? "text-[#453112]" : "text-[var(--text-muted)]"}`}>{step.desc}</code>
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
 
           {/* Expandable Ledger of Additional Projects (11 more projects) */}
           <div className="bento-card mt-6 p-6 sm:p-7">

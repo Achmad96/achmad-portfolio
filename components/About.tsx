@@ -38,7 +38,7 @@ const FOCUS_TRACKS: FocusTrack[] = [
     question: "Can deep learning models perceive fast and accurately under real-world noise?",
     summary:
       "I design and optimize computer vision pipelines for live camera feeds and broadcast video—combining Ultralytics YOLO detection, multi-object spatial tracking, and low-latency edge inference.",
-    stack: "PyTorch · Ultralytics YOLOv12 / v11 · OpenCV · Diffusion Models · Spatial Telemetry",
+    stack: "PyTorch · Ultralytics YOLO · OpenCV · Diffusion Models · Spatial Telemetry",
     primaryCta: {
       label: "Inspect Jimamet",
       href: "https://github.com/Achmad96/jimamet",
@@ -117,7 +117,6 @@ const FOCUS_TRACKS: FocusTrack[] = [
     results: [
       "Deterministic PESSIMISTIC_WRITE row locks + Idempotency-Key guards eliminating double-bookings in Nongki.",
       "Offline-native GPS tracker with Android foreground services and 5-second atomic SQLite WAL crash recovery.",
-      "Cut average page load times by ~20% across freelance client platforms and 10,000-row live dashboards.",
       "Decoupled Daphne ASGI / Django REST + Next.js + Supabase stack serving real-time multimodal inference.",
     ],
     icon: Server,
@@ -150,7 +149,7 @@ export default function About() {
             How do machine learning <em className="editorial-em">models</em> become reliable software in people&apos;s <em className="editorial-em">hands</em>?
           </h2>
           <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-[var(--text-muted)]">
-            Final Year Student with GPA of 3.86/4.00 bridging experimental deep learning notebooks and dependable production software.
+            By pairing low-latency inference, grounded retrieval, and resilient backends. As a final-year student (GPA 3.86/4.00), I turn experimental notebooks into dependable production software.
           </p>
         </div>
 

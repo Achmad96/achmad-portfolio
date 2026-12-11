@@ -10,45 +10,37 @@ const PHASES = [
     id: 0,
     short: "Ingest",
     code: "01 · INGEST",
-    headline: "Raw frames, telemetry, and user events stream in from web and mobile clients.",
-    stack: "camera.frame · events.stream · gps.sqlite.wal",
+    headline: "Raw events, streams, and batch datasets flow through schema validation.",
+    stack: "events.stream · features.batch · schema.validate",
     color: "#d8d4cb",
   },
   {
     id: 1,
-    short: "Detect",
-    code: "02 · DETECT",
-    headline: "YOLO and deep classifiers detect objects, fatigue, and anomalies in real time.",
-    stack: "Ultralytics YOLOv12/v11 · PyTorch · NVIDIA NeMo",
+    short: "Infer",
+    code: "02 · INFER",
+    headline: "Models run inference and filter predictions against calibrated confidence thresholds.",
+    stack: "forward pass · confidence gating · latency budget",
     color: "#f5b841",
   },
   {
     id: 2,
     short: "Retrieve",
     code: "03 · RETRIEVE",
-    headline: "Hybrid RAG blends pgvector embeddings with TF-IDF to retrieve grounded context.",
-    stack: "pgvector · TF-IDF · Gemini 2.5 · IndoBERT",
+    headline: "Retrieval pipelines enrich context with dense embeddings and lexical matching.",
+    stack: "vector index · lexical match · top-k rerank",
     color: "#c4b5fd",
   },
   {
     id: 3,
     short: "Ship",
     code: "04 · SHIP",
-    headline: "Django ASGI, Spring Boot, Next.js, and Expo deliver low-latency results to users.",
-    stack: "200 OK · 42ms · atomic SQLite · PESSIMISTIC_WRITE",
+    headline: "Versioned endpoints and edge clients serve low-latency predictions with live monitoring.",
+    stack: "200 OK · p95 42ms · canary · telemetry",
     color: "#34d399",
   },
 ] as const;
 
-const MARQUEE_ITEMS = [
-  "Deep Learning & Computer Vision",
-  "Real-Time YOLO Inference",
-  "Hybrid RAG (pgvector + TF-IDF)",
-  "Synthetic Data & Fraud Anomaly ML",
-  "Django ASGI & Spring Boot 3",
-  "Offline-First Mobile & Atomic SQLite",
-  "Next.js & TypeScript Systems",
-];
+const MARQUEE_ITEMS = ["Deep Learning & Computer Vision", "Real-Time YOLO Inference", "Hybrid RAG (pgvector + TF-IDF)", "Synthetic Data & Fraud Anomaly ML", "Next.js & TypeScript Systems"];
 
 const HERO_LINKS = [
   { label: "GitHub", href: "https://github.com/Achmad96", icon: Github, external: true },
@@ -167,7 +159,7 @@ export default function Hero() {
                 viewBox="0 0 640 340"
                 className="block h-auto w-full"
                 role="img"
-                aria-label="Interactive illustration of an ML-to-production loop: Ingest data streams, Detect with YOLO, Retrieve via Hybrid RAG, and Ship to web and mobile."
+                aria-label="Interactive illustration of an ML-to-production loop: Ingest data streams, Infer with calibrated models, Retrieve grounded context, and Ship to production APIs and clients."
               >
                 {/* Decorative Subtle Topographic Orbits */}
                 <ellipse cx="540" cy="42" rx="90" ry="36" transform="rotate(-14 540 42)" fill="none" stroke="#f5b841" strokeOpacity="0.08" />
@@ -205,7 +197,7 @@ export default function Hero() {
                   <rect x="16" y="40" width="262" height="28" rx="8" fill="#191d2c" stroke="#2c334a" />
                   <circle cx="32" cy="54" r="4" fill="#f5b841" />
                   <text x="46" y="58" fill="#d8d4cb" fontSize="11.5" className="font-mono">
-                    camera.frame · 30fps
+                    events.stream · live
                   </text>
                   <rect x="218" y="50" width="48" height="8" rx="4" fill="#272a3d" />
                   <rect x="218" y="50" width={phase === 0 ? 40 : 28} height="8" rx="4" fill="#f5b841" style={{ transition: "width 0.5s ease" }} />
@@ -213,7 +205,7 @@ export default function Hero() {
                   <rect x="16" y="75" width="262" height="28" rx="8" fill="#191d2c" stroke="#2c334a" />
                   <circle cx="32" cy="89" r="4" fill="#c4b5fd" />
                   <text x="46" y="93" fill="#d8d4cb" fontSize="11.5" className="font-mono">
-                    events.stream
+                    features.batch
                   </text>
                   <rect x="218" y="85" width="48" height="8" rx="4" fill="#272a3d" />
                   <rect x="218" y="85" width={phase === 0 ? 44 : 34} height="8" rx="4" fill="#c4b5fd" style={{ transition: "width 0.5s ease" }} />
@@ -221,7 +213,7 @@ export default function Hero() {
                   <rect x="16" y="110" width="262" height="24" rx="8" fill="#191d2c" stroke="#2c334a" />
                   <circle cx="32" cy="122" r="3.5" fill="#34d399" />
                   <text x="46" y="126" fill="#d8d4cb" fontSize="11.5" className="font-mono">
-                    gps.sqlite.wal · 5s atomic
+                    schema.check · valid
                   </text>
                 </g>
 
@@ -237,10 +229,10 @@ export default function Hero() {
                     style={{ transition: "stroke 0.35s ease" }}
                   />
                   <text x="16" y="26" fill="#f5b841" fontSize="11.5" fontWeight="600" letterSpacing="1" className="font-mono">
-                    02 · DETECT
+                    02 · INFER
                   </text>
                   <text x="278" y="26" textAnchor="end" fill="#8f8c9b" fontSize="11" className="font-mono">
-                    YOLO ≥ {confDecimal}
+                    CONF ≥ {confDecimal}
                   </text>
 
                   {/* Vision Viewport */}
@@ -299,7 +291,7 @@ export default function Hero() {
                     03 · RETRIEVE
                   </text>
                   <text x="278" y="26" textAnchor="end" fill="#8f8c9b" fontSize="11" className="font-mono">
-                    {hybridRag ? "pgvector + TF-IDF" : "pgvector only"}
+                    {hybridRag ? "dense + lexical" : "dense only"}
                   </text>
 
                   {/* Embedding Space */}
@@ -345,7 +337,7 @@ export default function Hero() {
                     04 · SHIP
                   </text>
                   <text x="278" y="26" textAnchor="end" fill="#8f8c9b" fontSize="11" className="font-mono">
-                    ASGI · Web · Expo
+                    API · Web · Edge
                   </text>
 
                   {/* Mini Browser */}
