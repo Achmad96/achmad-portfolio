@@ -15,6 +15,7 @@ type CvTab = "path" | "certs" | "metrics";
 interface TimelineStop {
   id: string;
   lane: 0 | 1; // 0 = Study, 1 = Work
+  row?: 0 | 1; // sub-row for concurrent work roles
   startYear: number;
   endYear: number;
   short: string;
@@ -51,8 +52,9 @@ const TIMELINE_STOPS: TimelineStop[] = [
   {
     id: "freelance-swe",
     lane: 1,
-    startYear: 2025.35,
-    endYear: 2025.98,
+    row: 0,
+    startYear: 2025.33,
+    endYear: 2025.96,
     short: "Freelance SWE",
     period: EXPERIENCES_METADATA[2].period,
     role: EXPERIENCES_METADATA[2].role,
@@ -63,8 +65,9 @@ const TIMELINE_STOPS: TimelineStop[] = [
   {
     id: "captiveau-intern",
     lane: 1,
-    startYear: 2026.02,
-    endYear: 2026.32,
+    row: 1,
+    startYear: 2026.0,
+    endYear: 2026.33,
     short: "Captiveau · AI",
     period: EXPERIENCES_METADATA[1].period,
     role: EXPERIENCES_METADATA[1].role,
@@ -75,8 +78,9 @@ const TIMELINE_STOPS: TimelineStop[] = [
   {
     id: "webtocrat-intern",
     lane: 1,
-    startYear: 2026.34,
-    endYear: 2026.75,
+    row: 0,
+    startYear: 2026.04,
+    endYear: 2026.46,
     short: "Webtocrat · ML",
     period: EXPERIENCES_METADATA[0].period,
     role: EXPERIENCES_METADATA[0].role,
@@ -163,28 +167,30 @@ export default function Experience() {
               {/* Desktop Time Axis + Lanes */}
               <div className="hidden md:block">
                 <div className="mb-7 grid grid-cols-[92px_minmax(0,1fr)] items-center gap-y-2.5">
-                  {/* Axis */}
-                  <div className="col-start-2 relative h-7">
+                  {/* Axis: two-tier layout so "now" pill never collides with year ticks */}
+                  <div className="col-start-2 relative h-12">
                     {AXIS_YEARS.map((y) => (
                       <span
                         key={y}
                         style={{ left: toPercent(y) }}
-                        className="absolute top-0 -translate-x-1/2 font-mono text-[12.5px] font-medium text-[#544e44]"
+                        className="absolute top-6 -translate-x-1/2 font-mono text-[12px] font-medium text-[#544e44]"
                       >
                         {y}
                         <span
-                          className="pointer-events-none absolute top-6 left-1/2 h-[126px] border-l border-dashed border-[#191714]/15"
+                          className="pointer-events-none absolute top-5 left-1/2 h-[176px] border-l border-dashed border-[#191714]/15"
                           aria-hidden="true"
                         />
                       </span>
                     ))}
                     <span
                       style={{ left: toPercent(NOW) }}
-                      className="absolute top-0 -translate-x-1/2 font-mono text-[12.5px] font-bold text-[#191714]"
+                      className="absolute top-0 z-10 -translate-x-1/2"
                     >
-                      now
+                      <span className="inline-flex items-center rounded-full bg-[#191714] px-2 py-0.5 font-mono text-[10.5px] font-semibold tracking-wide text-[#f5b841]">
+                        now
+                      </span>
                       <span
-                        className="pointer-events-none absolute top-6 left-1/2 h-[126px] border-l-2 border-[#191714]/65"
+                        className="pointer-events-none absolute top-[22px] left-1/2 h-[196px] border-l-2 border-[#191714]/65"
                         aria-hidden="true"
                       />
                     </span>
@@ -220,14 +226,15 @@ export default function Experience() {
                     })}
                   </div>
 
-                  {/* Lane 1: Work */}
+                  {/* Lane 1: Work (2 sub-rows so concurrent Jan 2026 internships never overlap) */}
                   <p className="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold tracking-[0.08em] text-[#544e44] uppercase">
                     <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                     Work
                   </p>
-                  <div className="relative h-14 rounded-2xl bg-[#191714]/[0.07]">
+                  <div className="relative h-[104px] rounded-2xl bg-[#191714]/[0.07]">
                     {TIMELINE_STOPS.filter((s) => s.lane === 1).map((stop) => {
                       const active = stop.id === selectedStopId;
+                      const isSecondRow = stop.row === 1;
                       return (
                         <button
                           key={stop.id}
@@ -236,9 +243,14 @@ export default function Experience() {
                           onClick={() => setSelectedStopId(stop.id)}
                           style={{
                             left: toPercent(stop.startYear),
-                            width: `max(120px, ${(((stop.endYear - stop.startYear) / (Y1 - Y0)) * 100).toFixed(2)}%)`,
+                            width:
+                              stop.id === "freelance-swe"
+                                ? `${(((stop.endYear - stop.startYear) / (Y1 - Y0)) * 100).toFixed(2)}%`
+                                : `max(136px, ${(((stop.endYear - stop.startYear) / (Y1 - Y0)) * 100).toFixed(2)}%)`,
                           }}
-                          className={`absolute top-1.5 bottom-1.5 flex cursor-pointer items-center truncate rounded-xl bg-[#855916] px-3 text-left text-[13px] font-semibold text-[#f4f1ea] transition-all duration-300 ${
+                          className={`absolute flex h-10 cursor-pointer items-center truncate rounded-xl bg-[#855916] px-3.5 text-left text-[13px] font-semibold text-[#f4f1ea] transition-all duration-300 ${
+                            isSecondRow ? "bottom-2" : "top-2"
+                          } ${
                             active
                               ? "z-10 -translate-y-0.5 bg-[#171104] text-[#f5b841] opacity-100 ring-2 ring-[#855916] ring-offset-2 ring-offset-[#f4ede1]"
                               : "opacity-80 hover:opacity-100"
