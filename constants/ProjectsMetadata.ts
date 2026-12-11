@@ -28,6 +28,7 @@ export const PROJECTS_METADATA: ProjectType[] = [
     category: "ai",
     categoryLabel: "Artificial Intelligence",
     githubUrl: "https://github.com/Achmad96/jimamet",
+    url:"https://jimamet.my.id/",
     featured: true,
     isML: true,
     isHighlighted: true,
