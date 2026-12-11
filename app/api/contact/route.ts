@@ -56,9 +56,7 @@ export async function POST(req: NextRequest) {
   const rawPass = process.env.NEXT_GMAIL_PASS;
   const rawTo = process.env.NEXT_GMAIL_TO_EMAIL;
 
-  // Clean strings (strip enclosing quotes and spaces)
   const user = rawUser?.replace(/^["']|["']$/g, "").trim();
-  // App passwords from Google are 16 characters often grouped with spaces like 'abcd efgh ijkl mnop'
   const pass = rawPass?.replace(/^["']|["']$/g, "").replace(/\s+/g, "").trim();
   const to = (rawTo?.replace(/^["']|["']$/g, "").trim()) || user;
 
@@ -106,16 +104,15 @@ export async function POST(req: NextRequest) {
                 ${email ? `<a href="mailto:${email}" style="color: #0d9488; text-decoration: none;">${email}</a>` : "<em>Not provided</em>"}
               </td>
             </tr>
-            ${
-              formattedProfile
-                ? `<tr>
+            ${formattedProfile
+          ? `<tr>
                     <td style="padding: 8px 0; color: #64748b; font-size: 14px;"><strong>Profile / Org:</strong></td>
                     <td style="padding: 8px 0; color: #0f172a; font-size: 14px;">
                       <a href="${formattedProfile}" target="_blank" rel="noopener noreferrer" style="color: #0d9488; text-decoration: none;">${profileUrl}</a>
                     </td>
                   </tr>`
-                : ""
-            }
+          : ""
+        }
           </table>
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; font-size: 14px; line-height: 1.6; color: #334155; white-space: pre-wrap;">${messages}</div>
           <p style="margin-top: 24px; font-size: 12px; color: #94a3b8; text-align: center;">
