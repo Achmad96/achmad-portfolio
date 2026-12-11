@@ -149,7 +149,7 @@ export default function About() {
             How do machine learning <em className="editorial-em">models</em> become reliable software in people&apos;s <em className="editorial-em">hands</em>?
           </h2>
           <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-[var(--text-muted)]">
-            By pairing low-latency inference, grounded retrieval, and resilient backends. As a final-year student (GPA 3.86/4.00), I turn experimental notebooks into dependable production software.
+            It takes low-latency inference, grounded retrieval, and scalable web and mobile systems. As a final-year student (GPA 3.86/4.00), I bridge experimental notebooks and dependable production software.
           </p>
         </div>
 
