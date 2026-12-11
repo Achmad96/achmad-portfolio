@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   verification: {
-    google: "WQJG1ylrQiFJ0QWCEhq6cARngGVho34pxGZgI1Kuxv8",
+    google: "71PuOn6PF29XUYwj5xmyEw9Y9UbNvakhdiJrffo7Qsk",
   },
 };
 
