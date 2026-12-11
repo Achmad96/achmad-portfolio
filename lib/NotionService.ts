@@ -208,4 +208,56 @@ const getSingleArticlePage = cache(async (slug: string) => {
   }
 });
 
-export { getPublishedArticles, getHeadings, getSingleArticlePage };
+const getPublishedArticleSlugs = async (): Promise<
+  Array<{ slug: string; lastModified: string }>
+> => {
+  if (!API_KEY || !DATABASE_ID) {
+    return [];
+  }
+
+  const items: Array<{ slug: string; lastModified: string }> = [];
+  let cursor: string | undefined = undefined;
+
+  try {
+    do {
+      const response = await client.databases.query({
+        database_id: DATABASE_ID,
+        start_cursor: cursor,
+        page_size: 100,
+        filter: {
+          property: "Published",
+          checkbox: {
+            equals: true,
+          },
+        },
+      });
+
+      for (const page of response.results as any[]) {
+        const { Slug, CreatedAt } = page.properties || {};
+        const slug: string =
+          Slug?.formula?.string || Slug?.rich_text?.[0]?.plain_text || page.id;
+        const lastModified: string =
+          page.last_edited_time ||
+          CreatedAt?.created_time ||
+          new Date().toISOString();
+
+        if (slug) {
+          items.push({ slug, lastModified });
+        }
+      }
+
+      cursor = response.has_more && response.next_cursor ? response.next_cursor : undefined;
+    } while (cursor);
+  } catch (error) {
+    console.warn("[NotionService] Failed to fetch article slugs for sitemap:", error);
+  }
+
+  return items;
+};
+
+export {
+  getPublishedArticles,
+  getPublishedArticleSlugs,
+  getHeadings,
+  getSingleArticlePage,
+};

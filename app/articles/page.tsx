@@ -12,11 +12,14 @@ export const metadata: Metadata = {
   title: "Articles & Notes | Achmad Raihan",
   description:
     "Deep-dives, architecture breakdowns, machine learning experiments, and engineering notes by Achmad Raihan.",
+  alternates: {
+    canonical: "/articles",
+  },
   openGraph: {
     title: "Articles & Notes | Achmad Raihan",
     description:
       "Deep-dives, architecture breakdowns, machine learning experiments, and engineering notes.",
-    url: "https://achmad-portfolio.vercel.app/articles",
+    url: "/articles",
     siteName: "Achmad Raihan Portfolio",
     type: "website",
     locale: "en_US",
