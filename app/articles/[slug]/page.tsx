@@ -38,30 +38,30 @@ const ArticlePage = async ({
   );
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <main id="main" className="editorial-wrap py-8 sm:py-12">
       {/* Breadcrumb Back Link */}
-      <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 mb-8">
+      <div className="mb-8 flex items-center gap-2 font-mono text-[12.5px] text-[var(--text-muted)]">
         <Link
           href="/articles"
-          className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors group"
+          className="group inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-amber)]"
         >
-          <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           <span>All Articles</span>
         </Link>
         <span>/</span>
-        <span className="truncate max-w-[200px] sm:max-w-xs text-neutral-800 dark:text-neutral-200">
+        <span className="max-w-[220px] truncate text-[var(--text-secondary)] sm:max-w-sm">
           {article.title}
         </span>
       </div>
 
       {/* Article Header */}
-      <header className="space-y-6 mb-8">
+      <header className="mb-8 space-y-6">
         {article.tags && article.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {article.tags.map((tag) => (
               <span
                 key={tag.id}
-                className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20"
+                className="rounded-full border border-[var(--accent-amber)]/30 bg-[var(--accent-amber)]/10 px-3 py-1 font-mono text-[11.5px] font-medium text-[var(--accent-amber)]"
               >
                 {tag.name}
               </span>
@@ -69,28 +69,27 @@ const ArticlePage = async ({
           </div>
         )}
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.2]">
+        <h1 className="max-w-4xl font-display text-[clamp(32px,4.5vw,58px)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]">
           {article.title}
         </h1>
 
-        {/* Author & Meta Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[var(--border-subtle)] py-4 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 font-bold text-xs">
+            <div className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent-amber)] font-display text-xs font-bold text-[var(--accent-amber-ink)]">
               AR
             </div>
             <div>
-              <span className="font-semibold text-neutral-900 dark:text-white block">
+              <span className="block text-sm font-semibold text-[var(--text-primary)]">
                 {article.author?.name || "Achmad Raihan"}
               </span>
-              <span className="text-[11px] text-neutral-500">
-                Information Systems &bull; UINSA
+              <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+                ML &amp; Software Engineering · UINSA
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400">
-            <Calendar className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+          <div className="flex items-center gap-2 font-mono text-[12.5px] text-[var(--text-secondary)]">
+            <Calendar className="h-4 w-4 text-[var(--accent-amber)]" />
             <time>{article.createdAt}</time>
           </div>
         </div>
@@ -98,7 +97,7 @@ const ArticlePage = async ({
 
       {/* Cover Image */}
       {article.cover && (
-        <figure className="relative aspect-[21/9] sm:aspect-[2/1] w-full rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-lg mb-12 bg-neutral-100 dark:bg-neutral-900">
+        <figure className="relative mb-12 aspect-[21/9] w-full overflow-hidden rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-viewport)] shadow-xl sm:aspect-[2/1]">
           <ImageWithBlur
             blurImageData={blurImageData}
             alt={article.title}
@@ -109,10 +108,9 @@ const ArticlePage = async ({
         </figure>
       )}
 
-      {/* Content Layout with Responsive Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Main Markdown Body */}
-        <div className="lg:col-span-8 w-full max-w-none">
+      {/* Content Layout with Sticky Sidebar */}
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+        <div className="w-full max-w-none lg:col-span-8">
           {markdown.parent ? (
             <div className="leading-relaxed">
               <ArticleContent
@@ -121,14 +119,13 @@ const ArticlePage = async ({
               />
             </div>
           ) : (
-            <p className="text-neutral-500 italic py-8">Article is Empty</p>
+            <p className="py-8 italic text-[var(--text-muted)]">Article is Empty</p>
           )}
 
-          {/* Bottom Back Button */}
-          <div className="pt-10 mt-12 border-t border-neutral-200 dark:border-neutral-800 flex justify-between items-center">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">
             <Link
               href="/articles"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to all articles</span>
@@ -136,15 +133,14 @@ const ArticlePage = async ({
 
             <Link
               href="/"
-              className="text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline"
+              className="font-mono text-xs font-semibold text-[var(--accent-amber)] hover:underline"
             >
-              Back to Portfolio &rarr;
+              Back to Portfolio →
             </Link>
           </div>
         </div>
 
-        {/* Right Sticky Table of Contents */}
-        <div className="lg:col-span-4 hidden lg:block">
+        <div className="hidden lg:col-span-4 lg:block">
           <ArticleSide title={article.title} headings={headings || []} />
         </div>
       </div>
@@ -163,17 +159,17 @@ const extractArticleDescription = (
   }
 
   const clean = markdownText
-    .replace(/!\[.*?\]\(.*?\)/g, "") // images
-    .replace(/\[([^\]]+)\]\(.*?\)/g, "$1") // link text
-    .replace(/#{1,6}\s+/g, "") // headers
-    .replace(/(\*\*|__)(.*?)\1/g, "$2") // bold
-    .replace(/(\*|_)(.*?)\1/g, "$2") // italic
-    .replace(/`{1,3}[\s\S]*?`{1,3}/g, "") // code blocks and inline code
-    .replace(/>\s+/g, "") // blockquotes
-    .replace(/[-*+]\s+/g, "") // bullet points
-    .replace(/\d+\.\s+/g, "") // numbered lists
-    .replace(/[\r\n]+/g, " ") // newlines
-    .replace(/\s+/g, " ") // multiple spaces
+    .replace(/!\[.*?\]\(.*?\)/g, "")
+    .replace(/\[([^\]]+)\]\(.*?\)/g, "$1")
+    .replace(/#{1,6}\s+/g, "")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/`{1,3}[\s\S]*?`{1,3}/g, "")
+    .replace(/>\s+/g, "")
+    .replace(/[-*+]\s+/g, "")
+    .replace(/\d+\.\s+/g, "")
+    .replace(/[\r\n]+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 
   if (clean.length > 160) {

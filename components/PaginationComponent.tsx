@@ -67,26 +67,28 @@ const PaginationComponent = ({
   }
 
   return (
-    <div className="flex items-center justify-center gap-2 pt-8">
+    <div className="flex items-center justify-center gap-2 pt-10">
       <button
+        type="button"
         disabled={prevCursors.length < 1}
         onClick={handlePreviousClick}
         aria-label="Previous Page"
-        className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="flex h-10 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-amber)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         <ChevronLeft className="h-4 w-4" />
         <span className="hidden sm:inline">Previous</span>
       </button>
 
-      <span className="px-4 py-2 rounded-xl text-xs font-mono font-medium border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 text-neutral-700 dark:text-neutral-300">
+      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2 font-mono text-xs font-medium text-[var(--text-secondary)]">
         Page {prevCursors.length + 1}
       </span>
 
       <button
+        type="button"
         disabled={!hasMore}
         onClick={handleNextClick}
         aria-label="Next Page"
-        className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="flex h-10 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-amber)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         <span className="hidden sm:inline">Next</span>
         <ChevronRight className="h-4 w-4" />

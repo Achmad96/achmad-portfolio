@@ -9,12 +9,10 @@ import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-white text-neutral-900 transition-colors dark:bg-neutral-950 dark:text-neutral-100">
-      {/* Top Navbar */}
+    <div id="top" className="relative flex min-h-screen flex-col">
       <Navbar />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
+      <main id="main" className="relative z-10 flex-1">
         <Hero />
         <About />
         <Experience />
@@ -23,7 +21,6 @@ export default function HomePage() {
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

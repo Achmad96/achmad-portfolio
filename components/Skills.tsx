@@ -26,151 +26,203 @@ import {
   SiVercel,
   SiNeovim,
   SiPostman,
+  SiDjango,
+  SiSpringboot,
+  SiSqlite,
 } from "react-icons/si";
-import { FaReact, FaJava, FaNodeJs, FaHtml5, FaCss3Alt, FaDocker, FaGitAlt, FaLinux, FaAws } from "react-icons/fa";
+import {
+  FaReact,
+  FaJava,
+  FaNodeJs,
+  FaDocker,
+  FaGitAlt,
+  FaLinux,
+  FaAws,
+} from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
-import { Code2, Cpu, Layout, Server, Database, Wrench } from "lucide-react";
+import { Cpu, Server, Layout, Code2, Wrench } from "lucide-react";
 
 interface SkillItem {
   name: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
-interface SkillCategory {
+interface SkillGroup {
   id: string;
+  eyebrow: string;
   title: string;
   description: string;
+  accent: string;
+  spanClass: string;
   icon: React.ComponentType<{ className?: string }>;
   skills: SkillItem[];
 }
 
-export default function Skills() {
-  const categories: SkillCategory[] = [
-    {
-      id: "ai-ml",
-      title: "Machine Learning, Deep Learning & CV",
-      description: "Deep learning neural architectures, anomaly detection, synthetic data & real-time spatial tracking",
-      icon: Cpu,
-      skills: [
-        { name: "PyTorch", icon: SiPytorch },
-        { name: "Nvidia NeMo", icon: SiNvidia },
-        { name: "OpenCV", icon: SiOpencv },
-        { name: "Scikit-Learn", icon: SiScikitlearn },
-        { name: "Streamlit", icon: SiStreamlit },
-        { name: "Pandas", icon: SiPandas },
-        { name: "NumPy", icon: SiNumpy },
-        { name: "Jupyter", icon: SiJupyter },
-      ],
-    },
-    {
-      id: "languages",
-      title: "Languages & Core",
-      description: "Python, C++, TypeScript, and systems languages for ML pipelines & backends",
-      icon: Code2,
-      skills: [
-        { name: "Python", icon: SiPython },
-        { name: "TypeScript", icon: SiTypescript },
-        { name: "JavaScript", icon: SiJavascript },
-        { name: "C++", icon: SiCplusplus },
-        { name: "Java", icon: FaJava },
-        { name: "Kotlin", icon: SiKotlin },
-        { name: "Lua", icon: SiLua },
-      ],
-    },
-    {
-      id: "frontend",
-      title: "Frontend & UI Architecture",
-      description: "Responsive web platforms, dashboards & interactive interfaces",
-      icon: Layout,
-      skills: [
-        { name: "React.js", icon: FaReact },
-        { name: "Next.js", icon: SiNextdotjs },
-        { name: "Tailwind CSS", icon: SiTailwindcss },
-        { name: "HTML5", icon: FaHtml5 },
-        { name: "CSS3", icon: FaCss3Alt },
-        { name: "Vite", icon: SiVite },
-      ],
-    },
-    {
-      id: "backend",
-      title: "Backend & Distributed Systems",
-      description: "RESTful architectures, asynchronous tasks & real-time services",
-      icon: Server,
-      skills: [
-        { name: "Node.js", icon: FaNodeJs },
-        { name: "Express.js", icon: SiExpress },
-        { name: "NestJS", icon: SiNestjs },
-        { name: "Socket.io", icon: SiSocketdotio },
-      ],
-    },
-    {
-      id: "databases-devops",
-      title: "Databases & Cloud Infrastructure",
-      description: "Relational/document datastores, containers & cloud deployment",
-      icon: Database,
-      skills: [
-        { name: "PostgreSQL", icon: SiPostgresql },
-        { name: "MongoDB", icon: SiMongodb },
-        { name: "Prisma ORM", icon: SiPrisma },
-        { name: "Docker", icon: FaDocker },
-        { name: "Linux", icon: FaLinux },
-        { name: "Git", icon: FaGitAlt },
-        { name: "AWS", icon: FaAws },
-        { name: "Vercel", icon: SiVercel },
-      ],
-    },
-    {
-      id: "tools",
-      title: "Developer Tooling",
-      description: "Development environments, editor configurations & API testing",
-      icon: Wrench,
-      skills: [
-        { name: "Neovim", icon: SiNeovim },
-        { name: "VS Code", icon: VscVscode },
-        { name: "Postman", icon: SiPostman },
-      ],
-    },
-  ];
+const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "ai-ml",
+    eyebrow: "01 · Models & Perception",
+    title: "AI, ML & Vision",
+    description:
+      "Deep neural architectures, real-time Ultralytics YOLO detection, Hybrid RAG retrieval, and synthetic data generation.",
+    accent: "var(--accent-amber)",
+    spanClass: "lg:col-span-6",
+    icon: Cpu,
+    skills: [
+      { name: "PyTorch", icon: SiPytorch },
+      { name: "Nvidia NeMo", icon: SiNvidia },
+      { name: "OpenCV", icon: SiOpencv },
+      { name: "Scikit-Learn", icon: SiScikitlearn },
+      { name: "Pandas", icon: SiPandas },
+      { name: "NumPy", icon: SiNumpy },
+      { name: "Streamlit", icon: SiStreamlit },
+      { name: "Jupyter", icon: SiJupyter },
+    ],
+  },
+  {
+    id: "backend-data",
+    eyebrow: "02 · APIs & Persistence",
+    title: "Backend & Data",
+    description:
+      "Async ASGI inference servers, transactional locking in Spring Boot 3, relational datastores, and real-time websockets.",
+    accent: "var(--accent-violet)",
+    spanClass: "lg:col-span-6",
+    icon: Server,
+    skills: [
+      { name: "Django ASGI", icon: SiDjango },
+      { name: "Spring Boot 3", icon: SiSpringboot },
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "Express", icon: SiExpress },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "Socket.io", icon: SiSocketdotio },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "SQLite", icon: SiSqlite },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Prisma", icon: SiPrisma },
+    ],
+  },
+  {
+    id: "web-mobile",
+    eyebrow: "03 · Client Surfaces",
+    title: "Web & Mobile",
+    description:
+      "App Router web interfaces, interactive dashboards, and offline-native Expo / React Native mobile clients.",
+    accent: "var(--accent-emerald)",
+    spanClass: "lg:col-span-4",
+    icon: Layout,
+    skills: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "React", icon: FaReact },
+      { name: "React Native", icon: FaReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vite", icon: SiVite },
+    ],
+  },
+  {
+    id: "languages",
+    eyebrow: "04 · Core Languages",
+    title: "Languages",
+    description:
+      "Python for ML research & pipelines, TypeScript & Java for production services, and C++/Kotlin for performance.",
+    accent: "var(--text-primary)",
+    spanClass: "lg:col-span-4",
+    icon: Code2,
+    skills: [
+      { name: "Python", icon: SiPython },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Java", icon: FaJava },
+      { name: "C++", icon: SiCplusplus },
+      { name: "Kotlin", icon: SiKotlin },
+      { name: "Lua", icon: SiLua },
+    ],
+  },
+  {
+    id: "tooling",
+    eyebrow: "05 · Delivery & Ops",
+    title: "Infra & Tooling",
+    description:
+      "Containerized environments, Linux workflows, cloud deployments, and keyboard-first editor setups.",
+    accent: "var(--accent-coral)",
+    spanClass: "lg:col-span-4",
+    icon: Wrench,
+    skills: [
+      { name: "Docker", icon: FaDocker },
+      { name: "Linux", icon: FaLinux },
+      { name: "Git", icon: FaGitAlt },
+      { name: "AWS", icon: FaAws },
+      { name: "Vercel", icon: SiVercel },
+      { name: "Neovim", icon: SiNeovim },
+      { name: "VS Code", icon: VscVscode },
+      { name: "Postman", icon: SiPostman },
+    ],
+  },
+];
 
+export default function Skills() {
   return (
-    <section id="skills" className="relative overflow-hidden border-t border-neutral-200 bg-white py-24 transition-colors dark:border-neutral-900 dark:bg-neutral-950">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="mb-14 flex flex-col items-start space-y-2">
-          <span className="font-mono text-xs font-semibold tracking-wider text-teal-600 uppercase dark:text-teal-400">Technical Stack</span>
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl dark:text-white">Skills &amp; Technologies</h2>
-          <p className="max-w-2xl text-sm text-neutral-600 sm:text-base dark:text-neutral-400">Machine learning frameworks, deep learning libraries, computer vision toolkits, and scalable engineering infrastructure.</p>
+    <section id="skills" className="pt-[clamp(88px,11vw,148px)]">
+      <div className="editorial-wrap">
+        <p className="editorial-eyebrow mb-5">04 · Engineering Stack</p>
+
+        <div className="mb-9">
+          <h2 className="font-display text-[clamp(32px,4.5vw,62px)] font-semibold leading-[1.03] tracking-[-0.035em] text-[var(--text-primary)] text-balance">
+            Tools across <em className="editorial-em">models</em>, backends and{" "}
+            <em className="editorial-em">edge</em>
+          </h2>
+          <p className="mt-4 max-w-[36em] text-[16.5px] leading-relaxed text-[var(--text-muted)]">
+            Every layer required to train a deep learning model, ground it with retrieval, and
+            deliver reliable low-latency software.
+          </p>
         </div>
 
-        {/* Cohesive Stack Architecture Matrix */}
-        <div className="divide-y divide-neutral-200/70 overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/50 backdrop-blur-sm dark:divide-neutral-800/70 dark:border-neutral-800 dark:bg-neutral-900/40">
-          {categories.map((category) => (
-            <div key={category.id} className="flex flex-col justify-between gap-6 p-6 transition-colors hover:bg-neutral-100/50 sm:p-7 lg:flex-row lg:items-center dark:hover:bg-neutral-900/60">
-              {/* Category Info */}
-              <div className="shrink-0 space-y-1 lg:w-80">
-                <div className="flex items-center gap-2.5">
-                  <category.icon className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
-                  <h3 className="text-sm font-semibold text-neutral-900 sm:text-base dark:text-white">{category.title}</h3>
-                </div>
-                <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">{category.description}</p>
-              </div>
-
-              {/* Skills Chips */}
-              <div className="flex flex-1 flex-wrap items-center gap-2 lg:justify-end">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group inline-flex cursor-default items-center gap-2 rounded-lg border border-neutral-200/80 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition-all hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:text-white"
-                  >
-                    <span className="text-neutral-400 transition-colors group-hover:text-teal-600 dark:text-neutral-500 dark:group-hover:text-teal-400">
-                      <skill.icon className="h-3.5 w-3.5" />
+        {/* 12-Column Midnight Obsidian Bento Stack Grid (matches GitHub profile layout) */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {SKILL_GROUPS.map((group) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.id}
+                className={`bento-card bento-card-hover flex flex-col justify-between p-6 sm:p-7 ${group.spanClass}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="font-mono text-[11.5px] font-medium tracking-[0.12em] uppercase"
+                      style={{ color: group.accent }}
+                    >
+                      {group.eyebrow}
                     </span>
-                    <span>{skill.name}</span>
+                    <span
+                      className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--bg-surface-2)]"
+                      style={{ color: group.accent }}
+                    >
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </span>
                   </div>
-                ))}
+
+                  <h3 className="mt-3 font-display text-[24px] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+                    {group.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-muted)]">
+                    {group.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-3 py-1.5 font-mono text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    >
+                      <skill.icon className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                      <span>{skill.name}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

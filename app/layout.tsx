@@ -1,26 +1,39 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Montserrat, Open_Sans, Fira_Code } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  Geist,
+  Geist_Mono,
+} from "next/font/google";
 import Provider from "@/providers/Provider";
 import { Toaster } from "@/components/ui/sonner";
 
-const montserrat = Montserrat({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-bricolage",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const openSans = Open_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-instrument-serif",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  weight: ["400"],
 });
 
-const firaCode = Fira_Code({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
   display: "swap",
   weight: ["400", "500", "600"],
 });
@@ -30,29 +43,31 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Achmad Raihan | Machine Learning Engineer",
+  title: "Achmad Raihan | ML & Software Engineer",
   description:
-    "Portfolio of Achmad Raihan — Aspiring Machine Learning Engineer & Information Systems Student. Showcasing deep learning architectures, computer vision pipelines, and intelligent data systems.",
+    "Achmad Raihan — Machine Learning & Software Engineer in Surabaya, Indonesia. Building deep learning & computer vision models, Hybrid RAG pipelines, and the web and mobile systems that ship them.",
   keywords: [
     "Achmad Raihan",
     "Portfolio",
     "Machine Learning Engineer",
-    "Aspiring Machine Learning Engineer",
+    "Software Engineer",
     "Deep Learning",
     "Computer Vision",
-    "Information Systems",
+    "Hybrid RAG",
+    "pgvector",
+    "Ultralytics YOLO",
     "PyTorch",
     "Nvidia NeMo",
-    "Scikit-Learn",
-    "OpenCV",
-    "Python",
-    "TypeScript",
+    "Django ASGI",
+    "Spring Boot",
+    "Next.js",
+    "React Native",
   ],
   authors: [{ name: "Achmad Raihan" }],
   openGraph: {
-    title: "Achmad Raihan | Machine Learning Engineer",
+    title: "Achmad Raihan | ML & Software Engineer",
     description:
-      "Explore machine learning models, deep learning architectures, and computer vision systems by Achmad Raihan.",
+      "I build deep learning & computer vision models, and the web and mobile systems that ship them.",
     url: siteUrl,
     siteName: "Achmad Raihan Portfolio",
     type: "website",
@@ -62,15 +77,15 @@ export const metadata: Metadata = {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Achmad Raihan | Machine Learning Engineer",
+        alt: "Achmad Raihan | ML & Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Achmad Raihan | Machine Learning Engineer",
+    title: "Achmad Raihan | ML & Software Engineer",
     description:
-      "Explore machine learning models, deep learning architectures, and computer vision systems by Achmad Raihan.",
+      "I build deep learning & computer vision models, and the web and mobile systems that ship them.",
     images: ["/profile.jpg"],
   },
   icons: {
@@ -87,13 +102,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`scroll-smooth ${montserrat.variable} ${openSans.variable} ${firaCode.variable}`}
+      className={`dark scroll-smooth ${bricolage.variable} ${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen font-sans bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased selection:bg-teal-500/30 selection:text-teal-800 dark:selection:text-teal-200">
-        <Provider>
-          {children}
-        </Provider>
-        <Toaster richColors closeButton position="top-right" />
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased"
+      >
+        <a
+          href="#main"
+          className="fixed left-4 top-3 z-[60] -translate-y-[240%] rounded-xl bg-[var(--text-primary)] px-3.5 py-2.5 text-sm font-semibold text-[var(--bg-canvas)] transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Provider>{children}</Provider>
+        <Toaster richColors closeButton position="top-right" theme="dark" />
       </body>
     </html>
   );

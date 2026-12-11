@@ -17,7 +17,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
             <h1
               {...props}
               id={text ? headingMap[text] : undefined}
-              className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white mt-10 mb-4 tracking-tight scroll-mt-28"
+              className="mt-10 mb-4 scroll-mt-28 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-3xl"
             >
               {props.children}
             </h1>
@@ -29,7 +29,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
             <h2
               {...props}
               id={text ? headingMap[text] : undefined}
-              className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white mt-8 mb-3 tracking-tight scroll-mt-28"
+              className="mt-9 mb-3 scroll-mt-28 font-display text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-2xl"
             >
               {props.children}
             </h2>
@@ -41,7 +41,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
             <h3
               {...props}
               id={text ? headingMap[text] : undefined}
-              className="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-white mt-6 mb-2 tracking-tight scroll-mt-28"
+              className="mt-7 mb-2 scroll-mt-28 font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl"
             >
               {props.children}
             </h3>
@@ -50,7 +50,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         p: ({ node, ...props }) => (
           <p
             {...props}
-            className="text-neutral-700 dark:text-neutral-300 leading-relaxed my-4 text-sm sm:text-base"
+            className="my-4 text-[15.5px] leading-[1.75] text-[var(--text-secondary)] sm:text-[16.5px]"
           >
             {props.children}
           </p>
@@ -60,7 +60,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
             {...props}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-teal-600 dark:text-teal-400 font-medium underline underline-offset-4 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
+            className="font-medium text-[var(--accent-amber)] underline decoration-[var(--accent-amber)]/45 underline-offset-4 transition-colors hover:decoration-[var(--accent-amber)]"
           >
             {props.children}
           </a>
@@ -68,7 +68,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         blockquote: ({ node, ...props }) => (
           <blockquote
             {...props}
-            className="border-l-4 border-teal-500/80 bg-neutral-50 dark:bg-neutral-900/40 pl-4 py-2 my-5 italic text-neutral-700 dark:text-neutral-300 rounded-r-lg"
+            className="my-6 rounded-r-2xl border-l-4 border-[var(--accent-amber)] bg-[var(--bg-surface)] py-3 pr-4 pl-5 italic text-[var(--text-secondary)]"
           >
             {props.children}
           </blockquote>
@@ -76,7 +76,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         ul: ({ node, ...props }) => (
           <ul
             {...props}
-            className="list-disc list-outside pl-6 space-y-1.5 my-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300"
+            className="my-4 list-outside list-disc space-y-2 pl-6 text-[15.5px] text-[var(--text-secondary)]"
           >
             {props.children}
           </ul>
@@ -84,7 +84,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         ol: ({ node, ...props }) => (
           <ol
             {...props}
-            className="list-decimal list-outside pl-6 space-y-1.5 my-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300"
+            className="my-4 list-outside list-decimal space-y-2 pl-6 text-[15.5px] text-[var(--text-secondary)]"
           >
             {props.children}
           </ol>
@@ -92,7 +92,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         pre: ({ node, ...props }) => (
           <pre
             {...props}
-            className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-900 text-neutral-100 p-4 overflow-x-auto my-5 text-xs sm:text-sm font-mono shadow-inner"
+            className="my-6 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-viewport)] p-4 font-mono text-xs text-[var(--text-primary)] sm:text-sm"
           >
             {props.children}
           </pre>
@@ -103,19 +103,23 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
             return (
               <code
                 {...props}
-                className="px-1.5 py-0.5 rounded text-xs font-mono font-medium bg-neutral-100 dark:bg-neutral-850 text-teal-700 dark:text-teal-300 border border-neutral-200/80 dark:border-neutral-800"
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--accent-amber)]"
               >
                 {props.children}
               </code>
             );
           }
-          return <code className={className} {...props}>{props.children}</code>;
+          return (
+            <code className={className} {...props}>
+              {props.children}
+            </code>
+          );
         },
         table: ({ node, ...props }) => (
-          <div className="overflow-x-auto my-6 rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <div className="my-6 overflow-x-auto rounded-2xl border border-[var(--border-subtle)]">
             <table
               {...props}
-              className="w-full text-xs sm:text-sm text-left border-collapse"
+              className="w-full border-collapse text-left text-xs sm:text-sm"
             >
               {props.children}
             </table>
@@ -124,7 +128,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         th: ({ node, ...props }) => (
           <th
             {...props}
-            className="bg-neutral-100 dark:bg-neutral-900 px-4 py-2.5 font-semibold text-neutral-900 dark:text-white border-b border-neutral-200 dark:border-neutral-800"
+            className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-3 font-mono text-xs font-semibold text-[var(--text-primary)]"
           >
             {props.children}
           </th>
@@ -132,7 +136,7 @@ const ArticleContent = ({ content, headingMap }: IArticleContent) => {
         td: ({ node, ...props }) => (
           <td
             {...props}
-            className="px-4 py-2 border-b border-neutral-200/60 dark:border-neutral-800/60 text-neutral-700 dark:text-neutral-300"
+            className="border-b border-[var(--border-subtle)]/60 px-4 py-2.5 text-[var(--text-secondary)]"
           >
             {props.children}
           </td>

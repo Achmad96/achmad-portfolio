@@ -8,13 +8,10 @@ export default function ArticlesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 flex flex-col transition-colors">
+    <div className="relative flex min-h-screen flex-col">
       <Navbar />
-      <div className="flex-1 pt-24 pb-16">
-        {children}
-      </div>
+      <div className="relative z-10 flex-1 pt-28 pb-8">{children}</div>
       <Footer />
     </div>
   );
 }
-

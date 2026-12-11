@@ -49,20 +49,19 @@ const ArticleSide = ({ title: _title, headings }: IArticleSide) => {
   };
 
   return (
-    <aside className="sticky top-28 space-y-6">
-      {/* Table of Contents Card */}
-      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 p-5 backdrop-blur-sm space-y-3.5 transition-colors">
-        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 border-b border-neutral-200 dark:border-neutral-800/80 pb-3">
+    <aside className="sticky top-28 space-y-5">
+      <div className="bento-card space-y-3.5 p-5">
+        <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-3 font-mono text-[12px] font-semibold tracking-[0.12em] text-[var(--accent-amber)] uppercase">
           <AlignLeft className="h-4 w-4" />
           <span>Table of Contents</span>
         </div>
 
         {!mergedHeadings || mergedHeadings.length === 0 ? (
-          <p className="text-xs text-neutral-500 py-2 italic">
+          <p className="py-2 text-xs italic text-[var(--text-muted)]">
             No sections in this article.
           </p>
         ) : (
-          <nav className="space-y-1 max-h-[50vh] overflow-y-auto pr-1 text-xs">
+          <nav className="max-h-[50vh] space-y-1 overflow-y-auto pr-1 text-xs">
             {mergedHeadings.map((heading: HeadingMapStruct) => {
               const targetId = `h-${formatSlug(heading.text)}`;
               const isActive = elementOnRead === targetId;
@@ -75,17 +74,17 @@ const ArticleSide = ({ title: _title, headings }: IArticleSide) => {
                     smooth={true}
                     duration={500}
                     offset={-100}
-                    className={`block py-1.5 px-2.5 rounded-lg cursor-pointer transition-all ${
+                    className={`block cursor-pointer rounded-xl px-3 py-1.5 transition-all ${
                       isActive
-                        ? "text-teal-600 dark:text-teal-400 font-semibold bg-teal-500/10 border-l-2 border-teal-500"
-                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/50"
+                        ? "border-l-2 border-[var(--accent-amber)] bg-[var(--accent-amber)]/10 font-semibold text-[var(--accent-amber)]"
+                        : "text-[var(--text-muted)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {heading.text}
                   </Link>
 
                   {heading.sub && heading.sub.length > 0 && (
-                    <div className="pl-3 ml-2 border-l border-neutral-200 dark:border-neutral-800 space-y-1">
+                    <div className="ml-2 space-y-1 border-l border-[var(--border-subtle)] pl-3">
                       {heading.sub.map((sub: HeadingMapStruct) => {
                         const subTargetId = `h-${formatSlug(sub.text)}`;
                         const isSubActive = elementOnRead === subTargetId;
@@ -98,10 +97,10 @@ const ArticleSide = ({ title: _title, headings }: IArticleSide) => {
                             smooth={true}
                             duration={500}
                             offset={-100}
-                            className={`block py-1 px-2 rounded-md cursor-pointer transition-all text-[11px] ${
+                            className={`block cursor-pointer rounded-lg px-2 py-1 text-[11.5px] transition-all ${
                               isSubActive
-                                ? "text-teal-600 dark:text-teal-400 font-medium bg-teal-500/10"
-                                : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                                ? "bg-[var(--accent-amber)]/10 font-medium text-[var(--accent-amber)]"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                             }`}
                           >
                             {sub.text}
@@ -117,34 +116,34 @@ const ArticleSide = ({ title: _title, headings }: IArticleSide) => {
         )}
       </div>
 
-      {/* Author Mini Card */}
-      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 p-5 backdrop-blur-sm space-y-3 transition-colors">
+      <div className="bento-card space-y-4 p-5">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-teal-500/10 dark:bg-teal-400/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 font-bold text-sm">
+          <div className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent-amber)] font-display text-sm font-bold text-[var(--accent-amber-ink)]">
             AR
           </div>
           <div>
-            <h4 className="text-sm font-bold text-neutral-900 dark:text-white">
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)]">
               Achmad Raihan
             </h4>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-              Aspiring Machine Learning Engineer
+            <p className="font-mono text-[11px] text-[var(--text-muted)]">
+              ML &amp; Software Engineer
             </p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={handleCopyLink}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:bg-neutral-100 dark:hover:bg-neutral-900 text-neutral-700 dark:text-neutral-300 transition-colors"
+          className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)] font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)]"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
-              <span className="text-emerald-500 font-medium">Link Copied!</span>
+              <Check className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+              <span className="text-[var(--accent-emerald)]">Link Copied</span>
             </>
           ) : (
             <>
-              <Share2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              <Share2 className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
               <span>Share this Article</span>
             </>
           )}

@@ -2,14 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface LanguageItem {
   name: string;
   level: string;
   percent: number;
   note?: string;
-  xp?: number;
 }
 
 interface DuolingoResponse {
@@ -39,7 +38,6 @@ export default function LanguagesCard() {
 
     fetchDuolingo();
 
-    // Revalidate every 5 minutes when tab is visible
     const interval = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState === "visible") {
         fetchDuolingo();
@@ -63,7 +61,6 @@ export default function LanguagesCard() {
       name: "English",
       level: "Professional Working",
       percent: 85,
-      xp: totalXp,
       note: `${totalXp.toLocaleString()} XP`,
     },
     {
@@ -75,74 +72,60 @@ export default function LanguagesCard() {
   ];
 
   return (
-    <div>
-      {/* Clean section header matching Education & Certifications */}
-      <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-4">
-        Languages
-      </h3>
-
-      {/* Professional Card with subtle interactive micro-animations */}
-      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 p-6 backdrop-blur-sm space-y-4 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200">
-        <div className="space-y-3.5">
-          {languages.map((lang, idx) => (
-            <motion.div
-              key={lang.name}
-              initial={{ opacity: 0, y: 6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.08 }}
-              className="group/item -mx-2 px-2 py-1.5 rounded-lg hover:bg-neutral-100/70 dark:hover:bg-neutral-800/40 transition-colors"
-            >
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-neutral-900 dark:text-neutral-200">
-                  {lang.name}
-                </span>
-
-                <div className="flex items-center gap-2 font-mono text-[11px]">
-                  {lang.note && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-200/70 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 group-hover/item:text-teal-600 dark:group-hover/item:text-teal-400 transition-colors">
-                      {lang.note}
-                    </span>
-                  )}
-                  <span className="text-neutral-500">{lang.level}</span>
-                </div>
-              </div>
-
-              {/* Minimal Animated Track */}
-              <div className="h-1 w-full rounded-full bg-neutral-200/80 dark:bg-neutral-800 overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${lang.percent}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.15 + idx * 0.1, ease: "easeOut" }}
-                  className="h-full rounded-full bg-neutral-700 dark:bg-neutral-300 group-hover/item:bg-teal-600 dark:group-hover/item:bg-teal-400 transition-colors"
-                />
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Realtime Duolingo Footnote Link */}
-        <div className="pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 flex items-center justify-between text-[11px] text-neutral-500">
-          <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>Duolingo Active</span>
-            <span className="text-neutral-400 dark:text-neutral-600">•</span>
-            <span className="font-mono text-neutral-700 dark:text-neutral-300">
-              {totalXp.toLocaleString()} XP
-            </span>
-          </div>
-
+    <div className="flex flex-col justify-between rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-viewport)] p-6 text-[var(--text-primary)]">
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[12px] font-medium tracking-[0.12em] text-[var(--accent-emerald)] uppercase">
+            Languages &amp; Duolingo
+          </span>
           <a
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--accent-amber)]"
           >
             <span>@{username}</span>
-            <ExternalLink className="h-3 w-3" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
+
+        <div className="mt-5 space-y-4">
+          {languages.map((lang, idx) => (
+            <div key={lang.name} className="space-y-1.5">
+              <div className="flex items-center justify-between text-[13px]">
+                <span className="font-display font-semibold text-[var(--text-primary)]">
+                  {lang.name}
+                </span>
+                <div className="flex items-center gap-2 font-mono text-[11.5px]">
+                  {lang.note && (
+                    <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[var(--accent-amber)]">
+                      {lang.note}
+                    </span>
+                  )}
+                  <span className="text-[var(--text-muted)]">{lang.level}</span>
+                </div>
+              </div>
+
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-2)]">
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${lang.percent}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.75, delay: 0.1 + idx * 0.1, ease: "easeOut" }}
+                  className="h-full rounded-full bg-[var(--accent-amber)]"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[11.5px] text-[var(--text-muted)]">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[var(--accent-emerald)]" />
+          <span>Duolingo Live Sync</span>
+        </div>
+        <span className="text-[var(--text-secondary)]">{totalXp.toLocaleString()} XP</span>
       </div>
     </div>
   );

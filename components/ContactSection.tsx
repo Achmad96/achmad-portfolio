@@ -1,11 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Github, Linkedin, Copy, Check, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Mail,
+  Github,
+  Linkedin,
+  BookOpen,
+  Award,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Send,
+  ChevronDown,
+} from "lucide-react";
 import { toast } from "sonner";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,7 +29,9 @@ export default function ContactSection() {
 
   const emailAddress = "work.achmadraihan@gmail.com";
 
-  const handleCopyEmail = () => {
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     navigator.clipboard.writeText(emailAddress);
     setCopied(true);
     toast.success("Email copied to clipboard");
@@ -41,7 +57,6 @@ export default function ContactSection() {
     }
 
     const { subjectText, bodyText } = getEmailContent();
-
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
       emailAddress
     )}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
@@ -52,228 +67,326 @@ export default function ContactSection() {
 
   const handleMailto = () => {
     const { subjectText, bodyText } = getEmailContent();
-
     window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(
       subjectText
     )}&body=${encodeURIComponent(bodyText)}`;
   };
 
   return (
-    <section
-      id="contact"
-      className="py-24 relative overflow-hidden bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-900 transition-colors"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="flex flex-col items-start mb-12 space-y-2">
-          <span className="text-xs font-mono tracking-wider text-teal-600 dark:text-teal-400 uppercase font-semibold">
-            Contact
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight">
-            Get In Touch
+    <section id="contact" className="pt-[clamp(88px,11vw,148px)]">
+      <div className="editorial-wrap">
+        <p className="editorial-eyebrow mb-5">05 · Contact</p>
+
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="font-display text-[clamp(36px,4.8vw,66px)] font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]">
+            Say <em className="editorial-em">hello</em>
           </h2>
-          <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl text-sm sm:text-base">
-            Have a project in mind, an opportunity, or just want to connect? Send a message and let&apos;s talk.
+          <p className="max-w-[34em] text-[15.5px] leading-relaxed text-[var(--text-muted)]">
+            Open to machine learning internships, computer vision research, and full-stack
+            engineering collaborations.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Direct Info & Socials */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-3">
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                Let&apos;s build something together
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                I&apos;m always open to discussing machine learning engineering, computer vision research, full-stack projects, or collaboration opportunities.
-              </p>
+        {/* 12-Column Editorial Pastel + Obsidian Bento Contact Grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-6 lg:grid-cols-12">
+          {/* Primary Email Card (Electric Amber, span 6) */}
+          <div className="bento-card bento-card-hover bento-amber group flex min-h-[215px] flex-col justify-between p-6 sm:col-span-6 lg:col-span-6">
+            <div className="flex items-start justify-between gap-3">
+              <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-[#171104]/10 text-[#171104] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                <Mail className="h-6 w-6" aria-hidden="true" />
+              </span>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  title="Copy email"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#171104]/20 bg-[#171104]/[0.07] px-3.5 font-mono text-[12px] font-semibold text-[#171104] transition-colors hover:bg-[#171104] hover:text-[#f5b841]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={`mailto:${emailAddress}`}
+                  aria-label="Send email"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-[#171104] text-[#f5b841] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
-            {/* Email Card */}
-            <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 p-5 flex items-center justify-between gap-4 transition-colors">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="p-2.5 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-                    Email
-                  </span>
-                  <a
-                    href={`mailto:${emailAddress}`}
-                    className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:text-teal-600 dark:hover:text-teal-400 transition-colors truncate block"
-                  >
-                    {emailAddress}
-                  </a>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="p-2 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800 transition-colors shrink-0 cursor-pointer"
-                title="Copy email"
-                aria-label="Copy email"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-emerald-500" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-              </button>
+            <a href={`mailto:${emailAddress}`} className="mt-6 block">
+              <b className="block break-all font-display text-[clamp(22px,2.5vw,34px)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#171104]">
+                {emailAddress}
+              </b>
+              <code className="mt-1.5 block font-mono text-[13px] text-[#453112]">
+                Internships, applied ML, or production systems
+              </code>
+            </a>
+          </div>
+
+          {/* GitHub Card (Midnight Obsidian, span 3) */}
+          <a
+            href="https://github.com/Achmad96"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-card bento-card-hover group flex min-h-[215px] flex-col justify-between p-6 sm:col-span-3 lg:col-span-3"
+          >
+            <div className="flex items-start justify-between">
+              <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-[var(--bg-surface-2)] text-[var(--text-primary)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                <Github className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                className="h-5 w-5 text-[var(--text-muted)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-amber)]"
+                aria-hidden="true"
+              />
             </div>
 
-            {/* Location Card */}
-            <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 p-5 flex items-center gap-3.5 transition-colors">
-              <div className="p-2.5 rounded-xl bg-neutral-200/60 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 shrink-0">
-                <MapPin className="h-5 w-5" />
-              </div>
+            <div className="mt-6">
+              <b className="block font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[var(--text-primary)]">
+                GitHub
+              </b>
+              <code className="mt-1 block font-mono text-[13px] text-[var(--text-muted)]">
+                @Achmad96
+              </code>
+            </div>
+          </a>
+
+          {/* LinkedIn Card (Slate Violet pastel, span 3) */}
+          <a
+            href="https://www.linkedin.com/in/achmad-raihan-mamad"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-card bento-card-hover bento-violet group flex min-h-[215px] flex-col justify-between p-6 sm:col-span-3 lg:col-span-3"
+          >
+            <div className="flex items-start justify-between">
+              <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-[#1b1636]/10 text-[#1b1636] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                <Linkedin className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                className="h-5 w-5 text-[#1b1636] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="mt-6">
+              <b className="block font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#1b1636]">
+                LinkedIn
+              </b>
+              <code className="mt-1 block font-mono text-[13px] text-[#483f72]">
+                in/achmad-raihan-mamad
+              </code>
+            </div>
+          </a>
+
+          {/* Kaggle Card (Emerald pastel, span 4) */}
+          <a
+            href="https://www.kaggle.com/achmadraihan96"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-card bento-card-hover bento-emerald group flex min-h-[215px] flex-col justify-between p-6 sm:col-span-3 lg:col-span-4"
+          >
+            <div className="flex items-start justify-between">
+              <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-[#08291d]/10 text-[#08291d] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                <Award className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                className="h-5 w-5 text-[#08291d] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="mt-6">
+              <b className="block font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#08291d]">
+                Kaggle
+              </b>
+              <code className="mt-1 block font-mono text-[13px] text-[#235c47]">
+                Notebooks, datasets &amp; ML certs
+              </code>
+            </div>
+          </a>
+
+          {/* Articles Card (Coral pastel, span 4) */}
+          <Link
+            href="/articles"
+            className="bento-card bento-card-hover bento-coral group flex min-h-[215px] flex-col justify-between p-6 sm:col-span-3 lg:col-span-4"
+          >
+            <div className="flex items-start justify-between">
+              <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-[#2d0b14]/10 text-[#2d0b14] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                <BookOpen className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                className="h-5 w-5 text-[#2d0b14] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="mt-6">
+              <b className="block font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#2d0b14]">
+                Articles
+              </b>
+              <code className="mt-1 block font-mono text-[13px] text-[#6d2638]">
+                Architecture notes &amp; ML deep dives
+              </code>
+            </div>
+          </Link>
+
+          {/* Portrait Photo Bento Tile (span 4) */}
+          <div className="bento-card relative min-h-[240px] p-0 sm:col-span-6 lg:col-span-4">
+            <Image
+              src="/profile-avatar.png"
+              alt="Achmad Raihan — Machine Learning & Software Engineer in Surabaya, Indonesia"
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover object-top"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090a0f]/95 via-[#090a0f]/40 to-transparent p-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[#090a0f]/80 px-3 py-1 font-mono text-[11.5px] text-[var(--text-primary)] backdrop-blur-md">
+                <i className="live-dot" aria-hidden="true" />
+                <span>Surabaya, East Java · ID</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Collapsible Direct Message Composer (Obsidian Surface) */}
+        <div className="bento-card mt-4 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setComposerOpen((v) => !v)}
+            aria-expanded={composerOpen}
+            className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[var(--bg-surface-2)]/60 sm:px-7"
+          >
+            <div className="flex items-center gap-3.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--bg-surface-2)] text-[var(--accent-amber)]">
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </span>
               <div>
-                <span className="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-                  Location
-                </span>
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                  Surabaya, East Java, Indonesia
+                <h3 className="font-display text-[19px] font-semibold text-[var(--text-primary)]">
+                  Compose a quick message directly
+                </h3>
+                <p className="font-mono text-[12px] text-[var(--text-muted)]">
+                  Prefills Gmail web or your default mail client
                 </p>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="space-y-2.5 pt-2">
-              <span className="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-                Profiles
-              </span>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="https://github.com/Achmad96"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 px-4 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
-                >
-                  <Github className="h-4 w-4" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/achmad-raihan-mamad"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 px-4 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
-                >
-                  <Linkedin className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-            </div>
-          </div>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-300 ${
+                composerOpen ? "rotate-180 text-[var(--accent-amber)]" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 p-6 sm:p-8 backdrop-blur-sm transition-colors">
-              <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-6">
-                Send a Message
-              </h3>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name */}
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
-                    >
-                      Your Name <span className="text-teal-600 dark:text-teal-400">*</span>
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                      className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-2.5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-teal-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
-                    >
-                      Your Email <span className="text-teal-600 dark:text-teal-400">*</span>
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-2.5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-teal-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Subject */}
+          {composerOpen && (
+            <form
+              onSubmit={handleSubmit}
+              className="panel-reveal space-y-4 border-t border-[var(--border-subtle)] bg-[var(--bg-viewport)]/70 p-6 sm:p-7"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="subject"
-                    className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
+                    htmlFor="contact-name"
+                    className="mb-1.5 block font-mono text-[12px] text-[var(--text-secondary)]"
                   >
-                    Subject
+                    Your Name <span className="text-[var(--accent-amber)]">*</span>
                   </label>
                   <input
-                    id="subject"
+                    id="contact-name"
                     type="text"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Project inquiry or collaboration"
-                    className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-2.5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-teal-500 focus:outline-none transition-colors"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-amber)] focus:outline-none"
                   />
                 </div>
 
-                {/* Message */}
                 <div>
                   <label
-                    htmlFor="message"
-                    className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
+                    htmlFor="contact-email"
+                    className="mb-1.5 block font-mono text-[12px] text-[var(--text-secondary)]"
                   >
-                    Message <span className="text-teal-600 dark:text-teal-400">*</span>
+                    Your Email <span className="text-[var(--accent-amber)]">*</span>
                   </label>
-                  <textarea
-                    id="message"
+                  <input
+                    id="contact-email"
+                    type="email"
                     required
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Write your message here..."
-                    className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-2.5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-teal-500 focus:outline-none transition-colors resize-y"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-amber)] focus:outline-none"
                   />
                 </div>
+              </div>
 
-                {/* Submit Action: Direct to Gmail Web with prefilled content */}
-                <div className="pt-2 space-y-3">
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-neutral-950 px-5 py-3 text-sm font-semibold transition-all shadow-xs cursor-pointer group"
-                  >
-                    <span>Send via Gmail</span>
-                    <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-1.5 block font-mono text-[12px] text-[var(--text-secondary)]"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  placeholder="e.g. ML internship, computer vision collaboration"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-amber)] focus:outline-none"
+                />
+              </div>
 
-                  <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-500">
-                    <span>Don&apos;t use Gmail?</span>
-                    <button
-                      type="button"
-                      onClick={handleMailto}
-                      className="text-teal-600 dark:text-teal-400 hover:underline font-medium cursor-pointer"
-                    >
-                      Open default email app
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block font-mono text-[12px] text-[var(--text-secondary)]"
+                >
+                  Message <span className="text-[var(--accent-amber)]">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  required
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Write your message here..."
+                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-amber)] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--accent-amber)] px-6 text-sm font-semibold text-[var(--accent-amber-ink)] transition-transform hover:-translate-y-0.5"
+                >
+                  <span>Send via Gmail</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleMailto}
+                  className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 font-mono text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                >
+                  Open default mail app
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

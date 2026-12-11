@@ -2,7 +2,7 @@ import { ArticleType } from "@/types";
 import Link from "next/link";
 import { BlurImageDataType, getBlurDataImage } from "@/app/actions";
 import { ImageWithBlur } from "@/components/ImageComponent";
-import { Calendar, ArrowRight, Tag } from "lucide-react";
+import { Calendar, ArrowUpRight } from "lucide-react";
 
 const ArticleCard = async (article: ArticleType) => {
   const blurImageData = (await getBlurDataImage(
@@ -12,23 +12,23 @@ const ArticleCard = async (article: ArticleType) => {
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className="group flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/40 overflow-hidden hover:border-teal-500/50 dark:hover:border-teal-400/50 hover:shadow-xl dark:hover:shadow-teal-950/20 transition-all duration-300 transform hover:-translate-y-1"
+      className="bento-card bento-card-hover group flex flex-col overflow-hidden"
     >
-      <figure className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+      <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-viewport)]">
         <ImageWithBlur
           blurImageData={blurImageData}
           alt={article.title}
           fill={true}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
         {article.tags && article.tags.length > 0 && (
-          <div className="absolute top-3 left-3 flex flex-wrap gap-1 z-10">
+          <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
             {article.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag.id}
-                className="px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-neutral-950/80 text-white backdrop-blur-md border border-white/10"
+                className="rounded-full border border-[var(--border-strong)] bg-[#090a0f]/85 px-2.5 py-1 font-mono text-[10.5px] font-medium text-[var(--text-primary)] backdrop-blur-md"
               >
                 {tag.name}
               </span>
@@ -37,25 +37,25 @@ const ArticleCard = async (article: ArticleType) => {
         )}
       </figure>
 
-      <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
+      <div className="flex flex-1 flex-col justify-between space-y-4 p-6">
         <div className="space-y-2.5">
-          <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-            <Calendar className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+          <div className="flex items-center gap-2 font-mono text-[12px] text-[var(--text-muted)]">
+            <Calendar className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
             <time>{article.createdAt}</time>
           </div>
 
-          <h3 className="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors line-clamp-2 leading-snug">
+          <h3 className="line-clamp-2 font-display text-xl font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)]">
             {article.title}
           </h3>
         </div>
 
-        <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-xs">
-          <span className="font-medium text-neutral-600 dark:text-neutral-400">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 font-mono text-[12px]">
+          <span className="text-[var(--text-muted)]">
             {article.author?.name || "Achmad Raihan"}
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-teal-600 dark:text-teal-400 group-hover:translate-x-1 transition-transform">
-            <span>Read Article</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent-amber)]">
+            <span>Read</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
       </div>
