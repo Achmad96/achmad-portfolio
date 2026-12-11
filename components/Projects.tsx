@@ -237,8 +237,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="pt-[clamp(88px,11vw,148px)]">
-      <div className="editorial-wrap">
+    <div className="editorial-wrap">
         <p className="editorial-eyebrow mb-5">03 · Projects</p>
 
         {/* Section Header + Category Filter Pills */}
@@ -611,6 +610,5 @@ export default function Projects() {
           </div>
         )}
       </div>
-    </section>
   );
 }

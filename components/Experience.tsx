@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import LanguagesCard from "@/components/LanguagesCard";
-import LeetCodeCard from "@/components/LeetCodeCard";
+import React, { Suspense, lazy, useState } from "react";
 import {
   EXPERIENCES_METADATA,
   EDUCATION_METADATA,
   CERTIFICATIONS_METADATA,
 } from "@/constants/ExperienceMetadata";
 import { ArrowUpRight, Award, Briefcase, GraduationCap, Activity } from "lucide-react";
+
+const LanguagesCard = lazy(() => import("@/components/LanguagesCard"));
+const LeetCodeCard = lazy(() => import("@/components/LeetCodeCard"));
 
 type CvTab = "path" | "certs" | "metrics";
 
@@ -104,8 +105,7 @@ export default function Experience() {
     CERTIFICATIONS_METADATA[0];
 
   return (
-    <section id="experience" className="pt-[clamp(88px,11vw,148px)]">
-      <div className="editorial-wrap">
+    <div className="editorial-wrap">
         <p className="editorial-eyebrow mb-5">02 · Experience</p>
 
         <div className="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
@@ -417,10 +417,22 @@ export default function Experience() {
 
           {/* TAB 3: Live Coding & Language Telemetry */}
           {activeTab === "metrics" && (
-            <div className="panel-reveal grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <LeetCodeCard />
-              <LanguagesCard />
-            </div>
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="section-placeholder-blur grid grid-cols-1 gap-5 lg:grid-cols-2"
+                >
+                  <div className="min-h-[260px] rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-viewport)]" />
+                  <div className="min-h-[260px] rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-viewport)]" />
+                </div>
+              }
+            >
+              <div className="panel-reveal grid grid-cols-1 gap-5 lg:grid-cols-2">
+                <LeetCodeCard />
+                <LanguagesCard />
+              </div>
+            </Suspense>
           )}
 
           {/* Bottom CV Bar */}
@@ -460,6 +472,5 @@ export default function Experience() {
           </div>
         </div>
       </div>
-    </section>
   );
 }

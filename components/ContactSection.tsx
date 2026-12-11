@@ -73,8 +73,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="pt-[clamp(88px,11vw,148px)]">
-      <div className="editorial-wrap">
+    <div className="editorial-wrap">
         <p className="editorial-eyebrow mb-5">05 · Contact</p>
 
         <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
@@ -389,6 +388,5 @@ export default function ContactSection() {
           )}
         </div>
       </div>
-    </section>
   );
 }

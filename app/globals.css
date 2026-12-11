@@ -482,6 +482,61 @@
   animation: panel-in 0.55s var(--ease-out-quint) both;
 }
 
+/* First-render section blur-to-sharp reveals */
+@keyframes hero-blur-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.hero-blur-reveal {
+  animation: hero-blur-in 0.65s var(--ease-out-quint) both;
+}
+
+.section-blur-transition {
+  transition:
+    opacity 0.72s var(--ease-out-quint),
+    filter 0.72s var(--ease-out-quint),
+    transform 0.72s var(--ease-out-quint);
+  will-change: opacity, filter, transform;
+}
+
+.section-blur-transition.is-blurred {
+  opacity: 0.14;
+  filter: blur(16px);
+  transform: translateY(18px) scale(0.994);
+}
+
+.section-blur-transition.is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+@keyframes placeholder-breathe {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+.section-placeholder-blur {
+  filter: blur(10px);
+  animation: placeholder-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Range slider styled in Electric Amber */
 .amber-range {
   -webkit-appearance: none;
@@ -520,5 +575,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .section-blur-transition.is-blurred {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .section-placeholder-blur {
+    filter: blur(4px);
+    animation: none;
   }
 }

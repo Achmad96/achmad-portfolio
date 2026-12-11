@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { SiSpotify } from "react-icons/si";
 import { ArrowUpRight } from "lucide-react";
@@ -11,8 +11,31 @@ export default function SpotifyStatus({
 }: {
   className?: string;
 }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [data, setData] = useState<SpotifyNowPlayingResponse | null>(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "150px 0px 150px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const fetchSpotify = async () => {
     try {
@@ -29,6 +52,8 @@ export default function SpotifyStatus({
   };
 
   useEffect(() => {
+    if (!isVisible) return;
+
     fetchSpotify();
 
     const interval = setInterval(() => {
@@ -38,13 +63,14 @@ export default function SpotifyStatus({
     }, 20000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isVisible]);
 
   const isPlaying = data?.isPlaying;
   const hasTrack = Boolean(data?.title && data?.artist);
 
   return (
     <div
+      ref={containerRef}
       className={`inline-flex max-w-xs items-center gap-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-4 pl-2 transition-colors ${className}`}
     >
       {/* Album Art or Icon */}

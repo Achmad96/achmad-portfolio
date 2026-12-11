@@ -147,11 +147,7 @@ export default function About() {
   };
 
   return (
-    <section id="focus" className="pt-[clamp(80px,10vw,136px)]">
-      {/* Preserve #about anchor compatibility */}
-      <span id="about" className="sr-only" aria-hidden="true" />
-
-      <div className="editorial-wrap">
+    <div className="editorial-wrap">
         <p className="editorial-eyebrow mb-5">01 · Engineering Focus</p>
 
         {/* Section Header + Sliding Pill Tabs */}
@@ -369,8 +365,7 @@ export default function About() {
               )}
             </button>
           </div>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

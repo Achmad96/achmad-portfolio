@@ -161,8 +161,7 @@ const SKILL_GROUPS: SkillGroup[] = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-[clamp(88px,11vw,148px)]">
-      <div className="editorial-wrap">
+    <div className="editorial-wrap">
         <p className="editorial-eyebrow mb-5">04 · Engineering Stack</p>
 
         <div className="mb-9">
@@ -225,6 +224,5 @@ export default function Skills() {
           })}
         </div>
       </div>
-    </section>
   );
 }

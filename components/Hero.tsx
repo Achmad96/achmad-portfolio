@@ -85,7 +85,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-28 sm:pt-32">
+    <section className="hero-blur-reveal relative pt-28 sm:pt-32">
       <div className="editorial-wrap">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
           {/* Left Column: Editorial Identity */}
