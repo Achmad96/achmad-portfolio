@@ -152,6 +152,52 @@
   }
 }
 
+/* Scroll-following signal underlay (Midnight Obsidian & Electric Amber) */
+.scroll-underlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.scroll-underlay .underlay-contour {
+  fill: none;
+  stroke: var(--accent-amber);
+  opacity: 0.045;
+}
+
+.scroll-underlay .underlay-bank {
+  fill: none;
+  stroke: var(--accent-amber);
+  stroke-width: 26;
+  opacity: 0.055;
+  stroke-linecap: round;
+}
+
+.scroll-underlay .underlay-guide {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 1.5;
+  opacity: 0.12;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+
+.scroll-underlay .underlay-signal {
+  fill: none;
+  stroke: var(--accent-amber);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.scroll-underlay .underlay-packet {
+  fill: var(--accent-amber);
+  filter: drop-shadow(0 0 10px var(--accent-amber));
+}
+
 /* Editorial container & typography helpers */
 .editorial-wrap {
   width: min(1240px, 100% - 48px);
