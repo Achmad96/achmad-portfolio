@@ -42,19 +42,30 @@ export default function ScrollUnderlay() {
       drop.setAttribute("cy", String(pt.y));
     };
 
+    const computeTarget = () => {
+      const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      if (maxScroll <= 0) return 1;
+      const scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      if (window.scrollY >= maxScroll - 2) return 1;
+      const viewportAnchor = window.innerHeight * (0.72 + 0.28 * scrollProgress);
+      return Math.max(0, Math.min(1, (window.scrollY + viewportAnchor - ry0) / rH));
+    };
+
     const loop = () => {
-      rp += (rt - rp) * 0.09;
-      draw();
+      rp += (rt - rp) * 0.1;
       if (Math.abs(rt - rp) > 0.0004) {
+        draw();
         raf = window.requestAnimationFrame(loop);
       } else {
+        rp = rt;
+        draw();
         raf = 0;
       }
     };
 
     const updateTargetFromScroll = () => {
       if (reducedMotion || !rlen) return;
-      rt = Math.max(0, Math.min(1, (window.scrollY + window.innerHeight * 0.72 - ry0) / rH));
+      rt = computeTarget();
       if (!raf) {
         raf = window.requestAnimationFrame(loop);
       }
@@ -129,7 +140,7 @@ export default function ScrollUnderlay() {
         rt = 1;
         draw();
       } else {
-        rt = Math.max(0, Math.min(1, (window.scrollY + window.innerHeight * 0.72 - ry0) / rH));
+        rt = computeTarget();
         rp = rt;
         draw();
       }
