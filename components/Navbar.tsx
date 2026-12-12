@@ -25,26 +25,49 @@ export default function Navbar() {
       return;
     }
 
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
+    let rafId = 0;
 
-    if (sections.length === 0) return;
+    const updateActiveSection = () => {
+      rafId = 0;
+      const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+        (el): el is HTMLElement => Boolean(el)
+      );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id);
+      if (sections.length === 0) return;
+
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > window.innerHeight && scrollBottom >= docHeight - 4) {
+        const lastId = sections[sections.length - 1].id;
+        setActiveId((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      const triggerY = Math.max(120, window.innerHeight * 0.35);
+      let currentId = "";
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= triggerY) {
+          currentId = sec.id;
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      setActiveId((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
   }, [isHome]);
 
   useEffect(() => {
