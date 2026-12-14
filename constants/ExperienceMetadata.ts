@@ -94,6 +94,13 @@ export const CERTIFICATIONS_METADATA: CertificationItem[] = [
     credentialUrl: "https://www.kaggle.com/learn/certification/achmadraihan96/intermediate-machine-learning",
   },
   {
+    id: "kaggle-pandas",
+    name: "Pandas",
+    issuer: "Kaggle",
+    issueDate: "2026",
+    credentialUrl: "https://www.kaggle.com/learn/certification/achmadraihan96/pandas",
+  },
+  {
     id: "dicoding-python",
     name: "Memulai Pemrograman dengan Python",
     issuer: "Dicoding Indonesia",

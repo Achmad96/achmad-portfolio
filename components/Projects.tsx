@@ -278,7 +278,7 @@ export default function Projects() {
           {/* Row 3: Three Systems & Edge Tiles */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{flagshipRow3.map((p) => renderObsidianTile(p, false))}</div>
 
-          {/* Expandable Ledger of Additional Projects (11 more projects) */}
+          {/* Expandable Ledger of Additional Projects */}
           <div className="bento-card mt-6 p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">

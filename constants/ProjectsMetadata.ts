@@ -103,6 +103,19 @@ export const PROJECTS_METADATA: ProjectType[] = [
     isHighlighted: true,
   },
   {
+    id: "bambang-group-properties",
+    title: "Bambang Group Properties",
+    description:
+      "An interactive 3D real estate platform and in-browser architectural studio for boarding houses and mezzanine rentals in Surabaya. Features Three.js / React Three Fiber exterior dollhouse exploration, floor-by-floor cutaways, first-person interior walkthroughs, bilingual ID/EN support, and a passcode-protected owner studio with a 54-item furniture catalog, snap-to-grid placement, and 40-step undo/redo persistence.",
+    highlight: "Interactive Three.js 3D property explorer with floor cutaways, first-person walkthroughs & in-browser 3D building studio.",
+    tech: ["Next.js", "Three.js", "React Three Fiber", "TypeScript", "Tailwind CSS"],
+    category: "web",
+    categoryLabel: "Full-Stack Website",
+    githubUrl: "https://github.com/Achmad96/bambang-group-properties",
+    featured: false,
+    isHighlighted: false,
+  },
+  {
     id: "pemutu",
     title: "PEMUTU",
     description:
